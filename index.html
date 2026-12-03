@@ -3,7 +3,6 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="misfit-api-url" content="">
 	<title>Misfit</title>
 	<link rel="icon" type="image/png" href="./assets/icon.png?v=2">
 	<link rel="stylesheet" href="./styles.css">
@@ -13,18 +12,6 @@
 	<a class="hclink" href="https://hackclub.com">
 		<img class="hclogo" src="./assets/flag-orpheus-top.webp" alt="Hack Club Logo">
 	</a>
-	<div class="slack-login" role="group" aria-label="Slack account">
-		<button class="slack-button" id="slack-sign-in" type="button" disabled>
-			<svg class="slack-icon" viewBox="0 0 24 24" aria-hidden="true">
-				<path fill="#E01E5A" d="M6.5 15.5a2 2 0 1 1-2-2h2v2zm1 0a2 2 0 0 1 4 0v5a2 2 0 0 1-4 0v-5z"></path>
-				<path fill="#36C5F0" d="M9.5 7.5a2 2 0 1 1 2-2v2h-2zm0 1a2 2 0 0 1 0 4h-5a2 2 0 0 1 0-4h5z"></path>
-				<path fill="#2EB67D" d="M17.5 10.5a2 2 0 1 1 2 2h-2v-2zm-1 0a2 2 0 0 1-4 0v-5a2 2 0 0 1 4 0v5z"></path>
-				<path fill="#ECB22E" d="M14.5 18.5a2 2 0 1 1-2 2v-2h2zm0-1a2 2 0 0 1 0-4h5a2 2 0 0 1 0 4h-5z"></path>
-			</svg>
-			<span>Sign into Slack</span>
-		</button>
-		<button class="slack-button slack-button--secondary" id="slack-sign-out" type="button" hidden>Sign out</button>
-	</div>
 	<img class="logohero" src="./assets/misfitlogo.png" alt="Misfit">
 	<div class="below-hero">
 		<a class="action" href="https://rsvp.soon.it/misfit">RSVP</a>
@@ -43,21 +30,6 @@
 					<span class="description-rule">No communication.</span>
 					<span class="description-detail">You get 1 token every time you start a project, or continue someone else’s.</span>
 				</p>
-				<section class="slack-presence" aria-labelledby="slack-presence-title">
-					<div class="slack-presence-heading">
-						<div>
-							<h2 class="slack-presence-title" id="slack-presence-title">Hack Club members online</h2>
-							<p class="slack-auth-status" id="slack-auth-status" role="status">Slack sign-in is being set up.</p>
-						</div>
-					</div>
-					<label class="slack-dm-consent" for="slack-dm-consent">
-						<input id="slack-dm-consent" type="checkbox">
-						<span>Send me one thank-you DM from the Misfit bot</span>
-					</label>
-					<p class="slack-dm-note">Your Slack ID is used to send it; a keyed digest prevents repeat DMs.</p>
-					<div class="slack-bubbles" id="slack-bubbles" role="list" aria-label="Signed-in Hack Club members"></div>
-					<p class="slack-online-status" id="slack-online-status" role="status" aria-live="polite">Online bubbles will appear here.</p>
-				</section>
 				<section class="ppltable" aria-labelledby="ppltable-title">
 					<h2 class="ppltable-title" id="ppltable-title">an example project made by every orpheus i can think of</h2>
 					<div class="pplflow" role="list" aria-label="Six people continuing the same project">
