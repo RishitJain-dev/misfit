@@ -121,6 +121,22 @@ body {
 	display: none;
 }
 
+#sponsor {
+	position: fixed;
+	top: 12px;
+	right: 12px;
+	z-index: 4;
+	box-sizing: border-box;
+	min-width: 0;
+	max-width: min(260px, calc(100vw - 24px));
+	margin: 0;
+	padding: 10px 14px;
+	font-size: 0.75rem;
+	line-height: 1.35;
+	text-align: right;
+	justify-content: flex-end;
+}
+
 .faq-item summary::after {
 	display: grid;
 	width: 24px;
