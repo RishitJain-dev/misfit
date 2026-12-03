@@ -20,3 +20,7 @@ The site for #misfit YSWS! It is currently static, written in HTML, CSS and JS. 
 - CSS
 - JS
 
+## Credits
+
+Thanks to the dinosaurs hack club github repo for a bunch of images of Orpheus for my example project structure flowchart
+
