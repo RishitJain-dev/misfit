@@ -4,183 +4,185 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Misfit</title>
+	<meta name="description" content="Misfit is a Hack Club YSWS: make hardware and software projects, then have someone random continue them. No communication.">
+	<meta name="theme-color" content="#181818">
 	<link rel="icon" type="image/png" href="./assets/icon.png?v=2">
 	<link rel="stylesheet" href="./styles.css">
 	<script src="./script.js" defer></script>
 </head>
 <body>
-	<a class="hclink" href="https://hackclub.com">
-		<img class="hclogo" src="./assets/flag-orpheus-top.webp" alt="Hack Club Logo">
-	</a>
-	<img class="logohero" src="./assets/misfitlogo.png" alt="Misfit">
-	<div class="below-hero">
+	<header class="hero">
+		<a class="hclink" href="https://hackclub.com">
+			<img class="hclogo" src="./assets/flag-orpheus-top.webp" width="560" height="315" alt="Hack Club">
+		</a>
+		<a class="action action--sponsor" href="https://docs.google.com/document/d/1NlzuRbjxkN-8PRcMnGyRIg-PxuhiQBohC0YktecdKWA/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Interested in sponsoring? Contact @rj!</a>
+		<h1 class="logohero">
+			<img src="./assets/misfitlogo.webp" width="1800" height="666" alt="Misfit" fetchpriority="high">
+		</h1>
 		<a class="action" href="https://rsvp.soon.it/misfit">RSVP</a>
-		<a class="action" id="sponsor" href="https://docs.google.com/document/d/1NlzuRbjxkN-8PRcMnGyRIg-PxuhiQBohC0YktecdKWA/edit?usp=sharing">Interested in sponsoring? Contact @rj!</a>
-		<section class="info">
-			<div class="lightbar">
-				<div class="gear-cluster gear-cluster--left" aria-hidden="true">
-					<img class="gear-decoration" src="./assets/gear.svg" alt="">
-					<img class="gear-decoration gear-decoration--reverse" src="./assets/gear.svg" alt="">
+	</header>
+	<main class="lightbar">
+		<div class="gear-cluster gear-cluster--left" aria-hidden="true">
+			<img class="gear-decoration" src="./assets/gear.svg" alt="">
+			<img class="gear-decoration gear-decoration--reverse" src="./assets/gear.svg" alt="">
+		</div>
+		<div class="gear-cluster gear-cluster--right" aria-hidden="true">
+			<img class="gear-decoration" src="./assets/gear.svg" alt="">
+			<img class="gear-decoration gear-decoration--reverse" src="./assets/gear.svg" alt="">
+		</div>
+		<p class="para" id="mainexplanation">
+			<span class="description-main">Make hardware and software projects, have someone random continue it.</span>
+			<span class="description-rule">No communication.</span>
+			<span class="description-detail">You get 1 token every time you start a project, or continue someone else’s.</span>
+		</p>
+		<section class="ppltable" aria-labelledby="ppltable-title">
+			<h2 class="ppltable-title" id="ppltable-title">an example project made by every orpheus i can think of</h2>
+			<div class="pplflow" role="list" aria-label="Six people continuing the same project">
+				<div class="ppl" role="listitem">
+					<img class="pplheadshot" src="./assets/characters/orpheus.png" width="569" height="421" loading="lazy" decoding="async" alt="">
+					<p class="pplname">Orpheus</p>
+					<p class="pplhours">35 minutes</p>
 				</div>
-				<div class="gear-cluster gear-cluster--right" aria-hidden="true">
-					<img class="gear-decoration" src="./assets/gear.svg" alt="">
-					<img class="gear-decoration gear-decoration--reverse" src="./assets/gear.svg" alt="">
+				<span class="pplarrow" aria-hidden="true">→</span>
+				<div class="ppl" role="listitem">
+					<img class="pplheadshot" src="./assets/characters/pirate-dino.png" width="256" height="256" loading="lazy" decoding="async" alt="">
+					<p class="pplname">Pirate Dino</p>
+					<p class="pplhours">20 minutes</p>
 				</div>
-				<p class="para" id="mainexplanation">
-					<span class="description-main">Make hardware and software projects, have someone random continue it.</span>
-					<span class="description-rule">No communication.</span>
-					<span class="description-detail">You get 1 token every time you start a project, or continue someone else’s.</span>
-				</p>
-				<section class="ppltable" aria-labelledby="ppltable-title">
-					<h2 class="ppltable-title" id="ppltable-title">an example project made by every orpheus i can think of</h2>
-					<div class="pplflow" role="list" aria-label="Six people continuing the same project">
-						<div class="ppl" role="listitem">
-							<img class="pplheadshot" src="./assets/characters/orpheus.png" alt="">
-							<p class="pplname">Orpheus</p>
-							<p class="pplhours">35 minutes</p>
-						</div>
-						<span class="pplarrow" aria-hidden="true">→</span>
-						<div class="ppl" role="listitem">
-							<img class="pplheadshot" src="./assets/characters/pirate-dino.png" alt="">
-							<p class="pplname">Pirate Dino</p>
-							<p class="pplhours">20 minutes</p>
-						</div>
-						<span class="pplarrow" aria-hidden="true">→</span>
-						<div class="ppl" role="listitem">
-							<img class="pplheadshot" src="./assets/characters/ancient-orpheus.png" alt="">
-							<p class="pplname">Ancient Orph</p>
-							<p class="pplhours">45 minutes</p>
-						</div>
-						<span class="pplarrow" aria-hidden="true">→</span>
-						<div class="ppl" role="listitem">
-							<img class="pplheadshot" src="./assets/characters/queen-orpheus.png" alt="">
-							<p class="pplname">Queen Orph</p>
-							<p class="pplhours">15 minutes</p>
-						</div>
-						<span class="pplarrow" aria-hidden="true">→</span>
-						<div class="ppl" role="listitem">
-							<img class="pplheadshot" src="./assets/characters/party-orpheus.png" alt="">
-							<p class="pplname">Party Orph</p>
-							<p class="pplhours">50 minutes</p>
-						</div>
-						<span class="pplarrow" aria-hidden="true">→</span>
-						<div class="ppl" role="listitem">
-							<img class="pplheadshot pplheadshot--bugfix" src="./assets/characters/bugfix-orpheus.png" alt="">
-							<p class="pplname">Bugfix Orph</p>
-							<p class="pplhours">25 minutes</p>
-						</div>
-					</div>
-				</section>
-				<section class="shop" aria-labelledby="shop-title">
-					<div class="shop-heading">
-						<h2 class="shop-title" id="shop-title">Token shop</h2>
-						<div class="shop-controls" aria-label="Shop carousel controls">
-							<button class="shop-control" type="button" data-direction="-1" aria-label="Show previous shop items">←</button>
-							<button class="shop-control" type="button" data-direction="1" aria-label="Show next shop items">→</button>
-						</div>
-					</div>
-					<div class="shop-track" role="list" aria-label="Shop items">
-						<article class="shop-item" role="listitem">
-							<img class="shop-image" src="./assets/shop/stickers.png" alt="Misfit sticker pack">
-							<div class="shop-item-content">
-								<h3 class="shop-item-name">Misfit Sticker Pack</h3>
-								<p class="shop-item-description">A pack of Misfit stickers for your projects.</p>
-								<p class="shop-price">2 tokens</p>
-							</div>
-						</article>
-						<article class="shop-item" role="listitem">
-							<img class="shop-image" src="./assets/shop/steamgrant.png" alt="Steam game library">
-							<div class="shop-item-content">
-								<h3 class="shop-item-name">$20 Steam Gift Card</h3>
-								<p class="shop-item-description">A $20 grant for games on Steam.</p>
-								<p class="shop-price">5 tokens</p>
-							</div>
-						</article>
-						<article class="shop-item" role="listitem">
-							<img class="shop-image" src="./assets/shop/pinecil.png" alt="Pinecil smart soldering iron">
-							<div class="shop-item-content">
-								<h3 class="shop-item-name">Pinecil</h3>
-								<p class="shop-item-description">A smart soldering iron for your electronics projects.</p>
-								<p class="shop-price">12 tokens</p>
-							</div>
-						</article>
-						<article class="shop-item" role="listitem">
-							<img class="shop-image" src="./assets/shop/pcgrant.png" alt="Computer circuit board">
-							<div class="shop-item-content">
-								<h3 class="shop-item-name">$50 PC Grant</h3>
-								<p class="shop-item-description">Put it toward your next PC build.</p>
-								<p class="shop-price">10 tokens</p>
-							</div>
-						</article>
-						<article class="shop-item" role="listitem">
-							<img class="shop-image" src="./assets/shop/pcbandelectronicsgrant.png" alt="Electronics circuit board">
-							<div class="shop-item-content">
-								<h3 class="shop-item-name">$10 PCB &amp; Electronics Grant</h3>
-								<p class="shop-item-description">A little extra for your next electronics project.</p>
-								<p class="shop-price">2 tokens</p>
-							</div>
-						</article>
-						<article class="shop-item" role="listitem">
-							<img class="shop-image" src="./assets/shop/filament.png" alt="Purple 3D printer filament">
-							<div class="shop-item-content">
-								<h3 class="shop-item-name">3D Printer Filament</h3>
-								<p class="shop-item-description">A spool of filament for your next 3D print.</p>
-								<p class="shop-price">4 tokens</p>
-							</div>
-						</article>
-						<article class="shop-item" role="listitem">
-							<img class="shop-image" src="./assets/shop/dji.png" alt="DJI camera drone">
-							<div class="shop-item-content">
-								<h3 class="shop-item-name">DJI Drone</h3>
-								<p class="shop-item-description">Capture your projects from a new perspective.</p>
-								<p class="shop-price">220 tokens</p>
-							</div>
-						</article>
-						<article class="shop-item" role="listitem">
-							<img class="shop-image" src="./assets/shop/clawd.png" alt="Clawd pixel crab">
-							<div class="shop-item-content">
-								<h3 class="shop-item-name">Clawd</h3>
-								<p class="shop-item-description">$20 worth of tokens.</p>
-								<p class="shop-price">5 tokens</p>
-							</div>
-						</article>
-						<article class="shop-item" role="listitem">
-							<img class="shop-image" src="./assets/shop/a1.png" alt="Bambu Lab A1 3D printer">
-							<div class="shop-item-content">
-								<h3 class="shop-item-name">Bambu Lab A1</h3>
-								<p class="shop-item-description">A 3D printer for bringing your designs to life.</p>
-								<p class="shop-price">75 tokens</p>
-							</div>
-						</article>
-					</div>
-				</section>
-				<section class="faq" aria-labelledby="faq-title">
-					<h2 class="faq-title" id="faq-title">im confused ¯\_(ツ)_/¯</h2>
-					<div class="faq-list">
-						<details class="faq-item">
-							<summary>Who can join?</summary>
-							<p>Any teenager ages 13-18 (inclusive!)</p>
-						</details>
-						<details class="faq-item">
-							<summary>What type of projects are allowed?</summary>
-							<p>You can make either software or hardware projects!</p>
-						</details>
-						<details class="faq-item">
-							<summary>How do tokens work?</summary>
-							<p>You get one token every time you start a project or continue someone else’s. You can spend these on the shop to get anything your heart desires!</p>
-						</details>
-						<details class="faq-item">
-							<summary>I have more questions :(</summary>
-							<p>Click RSVP and you will get invited to the #misfit channel on slack! Anyone there will be happy to help :)</p>
-						</details>
-						<details class="faq-item">
-							<summary>What is Hack Club?</summary>
-							<p>Hack Club is a free, global 501(c)(3) nonprofit network of teenage makers and coding clubs (ages 13–18) where students learn by building real software and hardware projects rather than following traditional lectures.</p>
-						</details>
-					</div>
-				</section>
+				<span class="pplarrow" aria-hidden="true">→</span>
+				<div class="ppl" role="listitem">
+					<img class="pplheadshot" src="./assets/characters/ancient-orpheus.png" width="683" height="384" loading="lazy" decoding="async" alt="">
+					<p class="pplname">Ancient Orph</p>
+					<p class="pplhours">45 minutes</p>
+				</div>
+				<span class="pplarrow" aria-hidden="true">→</span>
+				<div class="ppl" role="listitem">
+					<img class="pplheadshot" src="./assets/characters/queen-orpheus.png" width="256" height="256" loading="lazy" decoding="async" alt="">
+					<p class="pplname">Queen Orph</p>
+					<p class="pplhours">15 minutes</p>
+				</div>
+				<span class="pplarrow" aria-hidden="true">→</span>
+				<div class="ppl" role="listitem">
+					<img class="pplheadshot" src="./assets/characters/party-orpheus.png" width="659" height="503" loading="lazy" decoding="async" alt="">
+					<p class="pplname">Party Orph</p>
+					<p class="pplhours">50 minutes</p>
+				</div>
+				<span class="pplarrow" aria-hidden="true">→</span>
+				<div class="ppl" role="listitem">
+					<img class="pplheadshot pplheadshot--bugfix" src="./assets/characters/bugfix-orpheus.png" width="499" height="349" loading="lazy" decoding="async" alt="">
+					<p class="pplname">Bugfix Orph</p>
+					<p class="pplhours">25 minutes</p>
+				</div>
 			</div>
 		</section>
-	</div>
+		<section class="shop" aria-labelledby="shop-title">
+			<div class="shop-heading">
+				<h2 class="shop-title" id="shop-title">Token shop</h2>
+				<div class="shop-controls" aria-label="Shop carousel controls">
+					<button class="shop-control" type="button" data-direction="-1" aria-label="Show previous shop items">←</button>
+					<button class="shop-control" type="button" data-direction="1" aria-label="Show next shop items">→</button>
+				</div>
+			</div>
+			<div class="shop-track" role="list" aria-label="Shop items">
+				<article class="shop-item" role="listitem">
+					<img class="shop-image" src="./assets/shop/stickers.webp" width="720" height="480" loading="lazy" decoding="async" alt="Misfit sticker pack">
+					<div class="shop-item-content">
+						<h3 class="shop-item-name">Misfit Sticker Pack</h3>
+						<p class="shop-item-description">A pack of Misfit stickers for your projects.</p>
+						<p class="shop-price">2 tokens</p>
+					</div>
+				</article>
+				<article class="shop-item" role="listitem">
+					<img class="shop-image" src="./assets/shop/steamgrant.webp" width="720" height="405" loading="lazy" decoding="async" alt="Steam game library">
+					<div class="shop-item-content">
+						<h3 class="shop-item-name">$20 Steam Gift Card</h3>
+						<p class="shop-item-description">A $20 grant for games on Steam.</p>
+						<p class="shop-price">5 tokens</p>
+					</div>
+				</article>
+				<article class="shop-item" role="listitem">
+					<img class="shop-image" src="./assets/shop/pinecil.webp" width="300" height="300" loading="lazy" decoding="async" alt="Pinecil smart soldering iron">
+					<div class="shop-item-content">
+						<h3 class="shop-item-name">Pinecil</h3>
+						<p class="shop-item-description">A smart soldering iron for your electronics projects.</p>
+						<p class="shop-price">12 tokens</p>
+					</div>
+				</article>
+				<article class="shop-item" role="listitem">
+					<img class="shop-image" src="./assets/shop/pcgrant.webp" width="568" height="720" loading="lazy" decoding="async" alt="Computer circuit board">
+					<div class="shop-item-content">
+						<h3 class="shop-item-name">$50 PC Grant</h3>
+						<p class="shop-item-description">Put it toward your next PC build.</p>
+						<p class="shop-price">10 tokens</p>
+					</div>
+				</article>
+				<article class="shop-item" role="listitem">
+					<img class="shop-image" src="./assets/shop/pcbandelectronicsgrant.webp" width="640" height="479" loading="lazy" decoding="async" alt="Electronics circuit board">
+					<div class="shop-item-content">
+						<h3 class="shop-item-name">$10 PCB &amp; Electronics Grant</h3>
+						<p class="shop-item-description">A little extra for your next electronics project.</p>
+						<p class="shop-price">2 tokens</p>
+					</div>
+				</article>
+				<article class="shop-item" role="listitem">
+					<img class="shop-image" src="./assets/shop/filament.webp" width="720" height="720" loading="lazy" decoding="async" alt="Purple 3D printer filament">
+					<div class="shop-item-content">
+						<h3 class="shop-item-name">3D Printer Filament</h3>
+						<p class="shop-item-description">A spool of filament for your next 3D print.</p>
+						<p class="shop-price">4 tokens</p>
+					</div>
+				</article>
+				<article class="shop-item" role="listitem">
+					<img class="shop-image" src="./assets/shop/dji.webp" width="720" height="720" loading="lazy" decoding="async" alt="DJI camera drone">
+					<div class="shop-item-content">
+						<h3 class="shop-item-name">DJI Drone</h3>
+						<p class="shop-item-description">Capture your projects from a new perspective.</p>
+						<p class="shop-price">220 tokens</p>
+					</div>
+				</article>
+				<article class="shop-item" role="listitem">
+					<img class="shop-image" src="./assets/shop/clawd.webp" width="225" height="225" loading="lazy" decoding="async" alt="Clawd pixel crab">
+					<div class="shop-item-content">
+						<h3 class="shop-item-name">Clawd</h3>
+						<p class="shop-item-description">$20 worth of tokens.</p>
+						<p class="shop-price">5 tokens</p>
+					</div>
+				</article>
+				<article class="shop-item" role="listitem">
+					<img class="shop-image" src="./assets/shop/a1.webp" width="554" height="554" loading="lazy" decoding="async" alt="Bambu Lab A1 3D printer">
+					<div class="shop-item-content">
+						<h3 class="shop-item-name">Bambu Lab A1</h3>
+						<p class="shop-item-description">A 3D printer for bringing your designs to life.</p>
+						<p class="shop-price">75 tokens</p>
+					</div>
+				</article>
+			</div>
+		</section>
+		<section class="faq" aria-labelledby="faq-title">
+			<h2 class="faq-title" id="faq-title">im confused ¯\_(ツ)_/¯</h2>
+			<div class="faq-list">
+				<details class="faq-item">
+					<summary>Who can join?</summary>
+					<p>Any teenager ages 13-18 (inclusive!)</p>
+				</details>
+				<details class="faq-item">
+					<summary>What type of projects are allowed?</summary>
+					<p>You can make either software or hardware projects!</p>
+				</details>
+				<details class="faq-item">
+					<summary>How do tokens work?</summary>
+					<p>You get one token every time you start a project or continue someone else’s. You can spend these on the shop to get anything your heart desires!</p>
+				</details>
+				<details class="faq-item">
+					<summary>I have more questions :(</summary>
+					<p>Click RSVP and you will get invited to the #misfit channel on slack! Anyone there will be happy to help :)</p>
+				</details>
+				<details class="faq-item">
+					<summary>What is Hack Club?</summary>
+					<p>Hack Club is a free, global 501(c)(3) nonprofit network of teenage makers and coding clubs (ages 13–18) where students learn by building real software and hardware projects rather than following traditional lectures.</p>
+				</details>
+			</div>
+		</section>
+	</main>
 </body>
 </html>
