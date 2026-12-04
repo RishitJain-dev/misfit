@@ -1,179 +1,135 @@
-const shop = document.querySelector(".shop");
-const track = shop.querySelector(".shop-track");
-const lightbar = document.querySelector(".lightbar");
-const controls = shop.querySelectorAll(".shop-control");
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const items = Array.from(track.querySelectorAll(".shop-item"));
+// Token shop carousel: loops forever, drifts on its own, and pauses while
+// someone is hovering or tabbing through it.
+(() => {
+	const AUTOPLAY_SPEED = 0.025; // pixels per millisecond
+	const NORMALIZE_DELAY = 120; // ms to wait after scrolling stops
 
-let normalizeTimer = null;
-let animationFrame = null;
-let previousFrameTime = 0;
-let autoScrollRemainder = 0;
-let lightbarScrollFrame = null;
-let lightbarScrollTime = 0;
-let lightbarScrollTarget = lightbar.scrollTop;
-let cycleWidth = 0;
-let pointerInside = false;
-let focusInside = false;
+	const shop = document.querySelector(".shop");
+	const track = shop?.querySelector(".shop-track");
+	if (!shop || !track) return;
 
-function cloneItems() {
-	const before = document.createDocumentFragment();
-	const after = document.createDocumentFragment();
+	const items = Array.from(track.querySelectorAll(".shop-item"));
+	if (items.length === 0) return;
 
-	items.forEach((item) => {
-		const beforeClone = item.cloneNode(true);
-		const afterClone = item.cloneNode(true);
-		beforeClone.setAttribute("aria-hidden", "true");
-		afterClone.setAttribute("aria-hidden", "true");
-		beforeClone.setAttribute("inert", "");
-		afterClone.setAttribute("inert", "");
-		beforeClone.removeAttribute("role");
-		afterClone.removeAttribute("role");
-		before.append(beforeClone);
-		after.append(afterClone);
-	});
+	const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-	track.insertBefore(before, items[0]);
-	track.append(after);
-}
+	let cycleWidth = 0;
+	let normalizeTimer = null;
+	let animationFrame = null;
+	let previousFrameTime = 0;
+	let scrollRemainder = 0;
+	let pointerInside = false;
+	let focusInside = false;
 
-function getCycleWidth() {
-	const allItems = track.querySelectorAll(".shop-item");
-	return allItems[items.length * 2].offsetLeft - allItems[items.length].offsetLeft;
-}
-
-function setScrollLeftImmediately(position) {
-	const previousBehavior = track.style.scrollBehavior;
-	track.style.scrollBehavior = "auto";
-	track.scrollLeft = position;
-	track.style.scrollBehavior = previousBehavior;
-}
-
-function normalizeCarousel() {
-	if (track.scrollLeft < cycleWidth) {
-		setScrollLeftImmediately(track.scrollLeft + cycleWidth);
-	} else if (track.scrollLeft >= cycleWidth * 2) {
-		setScrollLeftImmediately(track.scrollLeft - cycleWidth);
+	// A hidden copy of the items on each side lets the track wrap around
+	// without the user ever reaching an edge.
+	function makeClones() {
+		const fragment = document.createDocumentFragment();
+		items.forEach((item) => {
+			const clone = item.cloneNode(true);
+			clone.setAttribute("aria-hidden", "true");
+			clone.setAttribute("inert", "");
+			clone.removeAttribute("role");
+			fragment.append(clone);
+		});
+		return fragment;
 	}
-}
 
-function pauseAutoplay() {
-	if (animationFrame !== null) {
-		window.cancelAnimationFrame(animationFrame);
-		animationFrame = null;
+	// Distance between an item and its clone, i.e. one full loop.
+	function measureCycleWidth() {
+		const allItems = track.querySelectorAll(".shop-item");
+		return allItems[items.length * 2].offsetLeft - allItems[items.length].offsetLeft;
 	}
-	previousFrameTime = 0;
-}
 
-function animateCarousel(timestamp) {
-	if (previousFrameTime !== 0) {
-		const elapsed = Math.min(timestamp - previousFrameTime, 50);
-		autoScrollRemainder += elapsed * 0.025;
-		const pixelsToMove = Math.floor(autoScrollRemainder);
-		if (pixelsToMove > 0) {
-			track.scrollLeft += pixelsToMove;
-			autoScrollRemainder -= pixelsToMove;
-			normalizeCarousel();
+	// Jump back into the middle (real) set once we drift into the clones.
+	function normalize() {
+		if (cycleWidth <= 0) return;
+		if (track.scrollLeft < cycleWidth) {
+			track.scrollLeft += cycleWidth;
+		} else if (track.scrollLeft >= cycleWidth * 2) {
+			track.scrollLeft -= cycleWidth;
 		}
-		track.style.setProperty("--shop-auto-offset", `${-autoScrollRemainder}px`);
 	}
 
-	previousFrameTime = timestamp;
-	animationFrame = window.requestAnimationFrame(animateCarousel);
-}
+	function step(timestamp) {
+		if (previousFrameTime !== 0) {
+			const elapsed = Math.min(timestamp - previousFrameTime, 50);
+			scrollRemainder += elapsed * AUTOPLAY_SPEED;
 
-cloneItems();
-cycleWidth = getCycleWidth();
-setScrollLeftImmediately(cycleWidth);
+			// scrollLeft only moves in whole pixels, so the leftover fraction
+			// is applied as a transform to keep the motion smooth.
+			const wholePixels = Math.floor(scrollRemainder);
+			if (wholePixels > 0) {
+				track.scrollLeft += wholePixels;
+				scrollRemainder -= wholePixels;
+				normalize();
+			}
+			track.style.setProperty("--shop-auto-offset", `${-scrollRemainder}px`);
+		}
 
-track.addEventListener("scroll", () => {
-	window.clearTimeout(normalizeTimer);
-	normalizeTimer = window.setTimeout(normalizeCarousel, 120);
-});
-
-window.addEventListener("resize", () => {
-	cycleWidth = getCycleWidth();
-	normalizeCarousel();
-});
-
-function updateAutoplay() {
-	if (pointerInside || focusInside || document.hidden || reducedMotion.matches) {
-		pauseAutoplay();
-		return;
+		previousFrameTime = timestamp;
+		animationFrame = window.requestAnimationFrame(step);
 	}
 
-	if (animationFrame === null) {
-		animationFrame = window.requestAnimationFrame(animateCarousel);
-	}
-}
+	function updateAutoplay() {
+		const paused = pointerInside || focusInside || document.hidden || reducedMotion.matches;
 
-function animateLightbarScroll(timestamp) {
-	const elapsed = lightbarScrollTime === 0 ? 16 : Math.min(timestamp - lightbarScrollTime, 50);
-	const remaining = lightbarScrollTarget - lightbar.scrollTop;
-	lightbarScrollTime = timestamp;
-
-	if (Math.abs(remaining) < 1) {
-		lightbar.scrollTop = lightbarScrollTarget;
-		lightbarScrollFrame = null;
-		lightbarScrollTime = 0;
-		return;
+		if (paused && animationFrame !== null) {
+			window.cancelAnimationFrame(animationFrame);
+			animationFrame = null;
+			previousFrameTime = 0;
+		} else if (!paused && animationFrame === null) {
+			animationFrame = window.requestAnimationFrame(step);
+		}
 	}
 
-	lightbar.scrollTop += remaining * (1 - Math.exp(-elapsed / 70));
-	lightbarScrollFrame = window.requestAnimationFrame(animateLightbarScroll);
-}
+	track.prepend(makeClones());
+	track.append(makeClones());
+	cycleWidth = measureCycleWidth();
+	track.scrollLeft = cycleWidth;
 
-controls.forEach((button) => {
-	button.addEventListener("click", () => {
-		const direction = Number(button.dataset.direction);
-		const behavior = reducedMotion.matches ? "auto" : "smooth";
-		track.scrollBy({ left: direction * track.clientWidth * 0.8, behavior });
+	track.addEventListener("scroll", () => {
+		window.clearTimeout(normalizeTimer);
+		normalizeTimer = window.setTimeout(normalize, NORMALIZE_DELAY);
+	}, { passive: true });
+
+	window.addEventListener("resize", () => {
+		cycleWidth = measureCycleWidth();
+		normalize();
 	});
-});
 
-shop.addEventListener("mouseenter", () => {
-	pointerInside = true;
-	updateAutoplay();
-});
+	shop.querySelectorAll(".shop-control").forEach((button) => {
+		button.addEventListener("click", () => {
+			track.scrollBy({
+				left: Number(button.dataset.direction) * track.clientWidth * 0.8,
+				behavior: reducedMotion.matches ? "auto" : "smooth",
+			});
+		});
+	});
 
-shop.addEventListener("mouseleave", () => {
-	pointerInside = false;
-	updateAutoplay();
-});
-
-shop.addEventListener("focusin", () => {
-	focusInside = true;
-	updateAutoplay();
-});
-
-shop.addEventListener("focusout", (event) => {
-	if (!shop.contains(event.relatedTarget)) {
-		focusInside = false;
+	shop.addEventListener("pointerenter", () => {
+		pointerInside = true;
 		updateAutoplay();
-	}
-});
+	});
 
-document.addEventListener("visibilitychange", updateAutoplay);
-reducedMotion.addEventListener("change", updateAutoplay);
-updateAutoplay();
+	shop.addEventListener("pointerleave", () => {
+		pointerInside = false;
+		updateAutoplay();
+	});
 
-document.addEventListener("wheel", (event) => {
-	if (event.ctrlKey || event.deltaY === 0 || Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
-		return;
-	}
+	shop.addEventListener("focusin", () => {
+		focusInside = true;
+		updateAutoplay();
+	});
 
-	const multiplier = event.deltaMode === WheelEvent.DOM_DELTA_LINE
-		? 16
-		: event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? lightbar.clientHeight : 1;
-	const maximumScroll = lightbar.scrollHeight - lightbar.clientHeight;
-	lightbarScrollTarget = Math.max(
-		0,
-		Math.min(maximumScroll, (lightbarScrollFrame === null ? lightbar.scrollTop : lightbarScrollTarget) + event.deltaY * multiplier),
-	);
-	if (reducedMotion.matches) {
-		lightbar.scrollTop = lightbarScrollTarget;
-	} else if (lightbarScrollFrame === null) {
-		lightbarScrollFrame = window.requestAnimationFrame(animateLightbarScroll);
-	}
-	event.preventDefault();
-}, { passive: false });
+	shop.addEventListener("focusout", (event) => {
+		if (!shop.contains(event.relatedTarget)) {
+			focusInside = false;
+			updateAutoplay();
+		}
+	});
+
+	document.addEventListener("visibilitychange", updateAutoplay);
+	reducedMotion.addEventListener("change", updateAutoplay);
+	updateAutoplay();
+})();
